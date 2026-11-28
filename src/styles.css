@@ -3,6 +3,16 @@
     src: url(./assets/fonts/PTSerif-Regular.ttf);
 }
 
+@font-face {
+    font-family: "Playfair Display";
+    src: url(./assets/fonts/PlayfairDisplay-Regular.ttf);
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url(./assets/fonts/Roboto-Regular.ttf);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -18,10 +28,15 @@ body {
 svg {
     width: 32px;
     height: 32px;
+    cursor: pointer;
+    transition: 0.1s ease-in ;
+}
+
+svg:hover {
+    transform: translateY(-4px);
 }
 
 header {
-    border: 2px solid red;
     min-height: 50vh;
     display: flex;
     align-items: center;
@@ -29,8 +44,27 @@ header {
     padding: 70px 160px;
 }
 
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0.7);
+    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 62vh);
+    transform: translateY(2px);
+    filter: blur(5px);
+    z-index: -2;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #0891b2;
+    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 62vh);
+    z-index: -1;
+}
+
 .head-img-container {
-    border: 2px solid peru;
     min-width: 340px;
     height: 340px;
     background-image: url("./assets/images/jacob-artmier.jpg");
@@ -39,6 +73,7 @@ header {
     color: #fff;
     display: flex;
     justify-content: center;
+    box-shadow: #676463 1px 2px 2px 1px;
 }
 
 .head-img-container > p {
@@ -48,6 +83,33 @@ header {
     font-size: 1.67rem;
     font-weight: 600;
     opacity: 0.8;
+}
+
+.head-about {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background-color: #ffffff;
+    padding: 16px 16px 20px 12px;
+    box-shadow: #676463 2px 3px 4px;
+}
+
+.head-about > h2 {
+    font-size:2.65rem;
+    font-family: "Playfair Display", Arial, Helvetica, sans-serif;
+    font-weight: 200;
+}
+
+.head-about > p {
+    font-size: 1.2rem;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    color: #676463;
+}
+
+.icons {
+    display: flex;
+    gap: 15px;
+    align-self: end;
 }
 
 .work {
