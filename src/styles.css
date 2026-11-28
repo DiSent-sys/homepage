@@ -1,0 +1,61 @@
+@font-face {
+    font-family: "PT Serif";
+    src: url(./assets/fonts/PTSerif-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+svg {
+    width: 32px;
+    height: 32px;
+}
+
+header {
+    border: 2px solid red;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 160px;
+}
+
+.head-img-container {
+    border: 2px solid peru;
+    min-width: 340px;
+    height: 340px;
+    background-image: url("./assets/images/jacob-artmier.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+.head-img-container > p {
+    align-self: end;
+    margin-bottom: 4px;
+    font-family: "PT Serif", Arial, Helvetica, sans-serif;
+    font-size: 1.67rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.work {
+    border: 2px solid green;
+    min-height: 80vh;
+}
+
+footer {
+    border: 2px solid blue;
+    min-height: 30vh;
+}
