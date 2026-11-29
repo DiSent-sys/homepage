@@ -49,7 +49,7 @@ header::before {
     position: absolute;
     inset: 0;
     background-color: rgb(0 0 0 / 0.7);
-    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 62vh);
+    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 66vh);
     transform: translateY(2px);
     filter: blur(5px);
     z-index: -2;
@@ -60,7 +60,7 @@ header::after {
     position: absolute;
     inset: 0;
     background-color: #0891b2;
-    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 62vh);
+    clip-path: polygon(0 0, 100% 0, 100% 22vh, 0 66vh);
     z-index: -1;
 }
 
@@ -113,8 +113,102 @@ header::after {
 }
 
 .work {
-    border: 2px solid green;
     min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 250px 90px 250px;
+}
+
+.work > h2 {
+    font-size: 3.2rem;
+    align-self: self-start;
+    font-family: "Playfair Display", Arial, Helvetica, sans-serif;
+    font-weight: 400;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 32px;
+    padding: 16px;
+}
+
+.card-container > .work-card:nth-child(1) > .work-card-img {
+    background-color: #9E1C1C;
+}
+
+.card-container > .work-card:nth-child(2) > .work-card-img {
+    background-color: #7C75CA;
+}
+
+.card-container > .work-card:nth-child(3) > .work-card-img {
+    background-color: #5E8F4D;
+}
+
+.card-container > .work-card:nth-child(4) > .work-card-img {
+    background-color: #C363B4;
+}
+
+.card-container > .work-card:nth-child(5) > .work-card-img {
+    background-color: #D88F39;
+}
+
+.card-container > .work-card:nth-child(6) > .work-card-img {
+    background-color: #4BA2D2;
+}
+
+.work-card {
+    width: 20vw;
+    height: 23vw;
+    display: flex;
+    flex-direction: column;
+    box-shadow: #676463 1px 1px 7px;
+    transition: 0.4s ease-out;
+}
+
+.work-card:hover {
+    transform: translateY(-6px);
+}
+
+.work-card-img {
+    min-height: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.work-card-img > p {
+    font-size: 2.3rem;
+    color: #fff;
+    font-family: "PT Serif", Arial, Helvetica, sans-serif;
+    font-weight: 500;
+}
+
+.work-card > p {
+    padding-bottom: 4rem;
+    color: #919293;
+}
+
+.work-card-heading {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 0.4rem 0.2rem;
+}
+
+.work-card > p {
+    font-size: 1.2rem;
+    padding: 0.4rem 1.5em;
+    align-self: center;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+}
+
+.work-card-heading > h3 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-family: "Playfair Display", Arial, Helvetica, sans-serif;
 }
 
 footer {
