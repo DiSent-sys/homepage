@@ -1,9 +1,11 @@
 export default function linkHandler() {
-    const github = document.querySelector("#github");
-    github.addEventListener("click", (e) => {
-        e.preventDefault();
-        window.open("https://github.com", "_blank");
-    });
+    const github = document.querySelectorAll(".github");
+    github.forEach((item) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.open("https://github.com", "_blank");
+        })
+    })
 
     const linkedin = document.querySelector("#linkedin");
     linkedin.addEventListener("click", (e) => {
@@ -16,4 +18,12 @@ export default function linkHandler() {
         e.preventDefault();
         window.open("https://x.com", "_blank");
     });
+
+    const repo = document.querySelectorAll(".repo");
+    repo.forEach((item) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.open("https://github.com/DiSent-sys/homepage.git", "_blank")
+        })
+    })
 }
