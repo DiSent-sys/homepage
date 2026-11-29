@@ -293,3 +293,137 @@ address {
     width: 48px;
     height: 48px;
 }
+
+@media (min-width: 600px) and (max-width: 1024px) {
+    header {
+        display: block;
+        padding: 42px 32px;
+    }
+
+    .head-img-container {
+        float: left;
+        position: relative;
+        min-width: 0;
+        width: 48%;
+        height: auto;
+        aspect-ratio: 9 / 10;
+        background-size: cover;
+        margin: 0 20px 12px 0;
+    }
+
+    .head-img-container > p {
+        position: absolute;
+        top: 24px;
+        left: 85%;
+        white-space: nowrap;
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        opacity: 1;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .head-about {
+        display: block;
+        max-width: none;
+        margin: 112px 0 0 52px;
+        padding: 80px 32px 24px;
+    }
+
+    .head-about > h2 {
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    .icons {
+        clear: both;
+        justify-content: end;
+        padding-top: 20px;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 16px;
+        padding: 8px;
+    }
+
+    .work {
+        padding: 40px 80px 90px 80px;
+    }
+
+    .work-card > p {
+        font-size: 0.9rem;
+        padding-bottom: 10vw;
+    }
+
+    .work-card-img > p {
+        font-size: 1.4rem;
+    }
+
+    .work-card-heading {
+        margin-bottom: 2vw;
+    }
+
+    .work-card-heading > h3 {
+        font-size: 1.3rem;
+    }
+
+    .work-card-icons {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .work-card-icons > svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    footer {
+        padding: 32px 0;
+    }
+
+    footer > img {
+        min-height: 500px;
+    }
+
+    .footer-contacts {
+        gap: 1vh;
+    }
+
+    .footer-contacts > h2 {
+        font-size: 2.4rem;
+    }
+
+    .footer-contacts > p {
+        font-size: 1.2rem;
+    }
+
+    address {
+        font-size: 1.2rem;
+    }
+
+    .phone-num {
+        font-size: 1rem !important;
+    }
+
+    .phone-num::before {
+        content: url("./assets/images/telephone_tablet.svg");
+    }
+
+    .email {
+        font-size: 0.8rem !important;
+    }
+
+    .email::before {
+        content: url("./assets/images/mail_tablet.svg");
+    }
+
+    .contact-icons {
+        gap: 16px;
+    }
+
+    .contact-icons > svg {
+        width: 24px;
+        height: 24px;
+    }
+}
