@@ -212,6 +212,62 @@ header::after {
 }
 
 footer {
-    border: 2px solid blue;
     min-height: 30vh;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #0891B2;
+}
+
+footer > img {
+    width: 40%;
+    margin: 1rem;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    width: 40%;
+    color: #fff;
+}
+
+.footer-contacts > h2 {
+    font-size: 3.2rem;
+}
+
+.footer-contacts > p {
+    font-size: 1.7rem;
+    text-wrap: wrap;
+}
+
+address {
+    font-size: 1.7rem;
+}
+
+.phone-num::before {
+    content: url("./assets/images/telephone.svg");
+    position: relative;
+    top: 3px;
+    margin-right: 5px;
+    color: #fff;
+}
+
+.email::before {
+    content: url("./assets/images/mail.svg");
+    position: relative;
+    top: 6px;
+    margin-right: 5px;
+}
+
+.contact-icons {
+    display: flex;
+    justify-content: start;
+    gap: 32px;
+    margin-top: 1rem;
+}
+
+.contact-icons > svg {
+    width: 48px;
+    height: 48px;
 }
