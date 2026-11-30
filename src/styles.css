@@ -1,16 +1,19 @@
 @font-face {
     font-family: "PT Serif";
     src: url(./assets/fonts/PTSerif-Regular.ttf);
+    font-display: optional;
 }
 
 @font-face {
     font-family: "Playfair Display";
     src: url(./assets/fonts/PlayfairDisplay-Regular.ttf);
+    font-display: optional;
 }
 
 @font-face {
     font-family: "Roboto";
     src: url(./assets/fonts/Roboto-Regular.ttf);
+    font-display: optional;
 }
 
 * {
@@ -131,10 +134,9 @@ header::after {
 
 .card-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 32px;
-    padding: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: 1rem;
 }
 
 .card-container > .work-card:nth-child(1) > .work-card-img {
@@ -163,6 +165,7 @@ header::after {
 
 .work-card {
     width: 100%;
+    min-width: 0;
     max-width: 1000px;
     display: flex;
     flex-direction: column;
@@ -209,19 +212,15 @@ header::after {
 .work-card > p {
     padding-bottom: 4rem;
     color: #919293;
+    font-size: 1.2rem;
+    align-self: center;
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
 }
 
 .work-card-heading {
     display: flex;
     justify-content: space-evenly;
     padding: 0.4rem 0.2rem;
-}
-
-.work-card > p {
-    font-size: 1.2rem;
-    padding: 0.4rem 1.5em;
-    align-self: center;
-    font-family: "Roboto", Arial, Helvetica, sans-serif;
 }
 
 .work-card-heading > h3 {
@@ -231,16 +230,19 @@ header::after {
 }
 
 footer {
-    padding: 48px 16px;
-    display: flex;
-    justify-content: space-evenly;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 3rem);
     align-items: center;
+    padding: clamp(2rem, 5vw, 3rem);
     background-color: #0891B2;
 }
 
 footer > img {
-    width: 40%;
-    max-width: 500px;
+    display: block;
+    width: min(100%, 500px);
+    height: auto;
+    justify-self: center;
     margin: 1rem;
 }
 
@@ -248,7 +250,8 @@ footer > img {
     display: flex;
     flex-direction: column;
     gap: 2vh;
-    width: 40%;
+    width: 100%;
+    min-width: 0;
     color: #fff;
 }
 
@@ -298,47 +301,45 @@ address {
 
 @media (min-width: 601px) and (max-width: 1024px) {
     header {
-        display: block;
-        padding: 42px 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(1rem, 3vw, 2rem);
+        padding: clamp(1.5rem, 5vw, 3rem);
     }
 
     .head-img-container {
-        float: left;
-        position: relative;
+        float: none;
+        width: 100%;
         min-width: 0;
-        width: 48%;
         height: auto;
         aspect-ratio: 9 / 10;
         background-size: cover;
-        margin: 0 20px 12px 0;
+        margin: 0;
     }
 
     .head-img-container > p {
-        position: absolute;
-        top: 24px;
-        left: 85%;
-        white-space: nowrap;
-        font-size: clamp(2rem, 6vw, 2.5rem);
-        opacity: 1;
-        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        position: static;
+        white-space: normal;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
     }
 
     .head-about {
-        display: block;
-        max-width: none;
-        margin: 112px 0 0 52px;
-        padding: 80px 32px 24px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 0;
+        padding: clamp(1rem, 3vw, 2rem);
     }
 
     .head-about > h2 {
-        text-align: center;
-        margin-bottom: 12px;
+        text-align: left;
+        margin-bottom: 0;
     }
 
     .icons {
-        clear: both;
-        justify-content: end;
-        padding-top: 20px;
+        clear: none;
+        padding-top: 0;
     }
 
     .card-container {
@@ -354,7 +355,6 @@ address {
 
     .work-card > p {
         font-size: 0.9rem;
-        padding-bottom: 10vw;
     }
 
     .work-card-img > p {
@@ -382,10 +382,6 @@ address {
 
     footer {
         padding: 32px 0;
-    }
-
-    footer > img {
-        min-height: 500px;
     }
 
     .footer-contacts {
@@ -478,17 +474,8 @@ address {
         margin-top: 2rem;
     }
 
-    .work-card > p {
-        margin: 2rem 1.8rem;
-    }
-
     footer {
-        flex-direction: column;
-    }
-
-    footer > img {
-        aspect-ratio: 1 / 1.5;
-        width: 100%;
+        grid-template-columns: 1fr;
     }
 
     .footer-contacts {
