@@ -39,6 +39,11 @@ svg:hover {
     transform: translateY(-4px);
 }
 
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
 header {
     position: relative;
     isolation: isolate;
@@ -134,7 +139,7 @@ header::after {
 
 .card-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 3vw, 2rem);
     padding: 1rem;
 }
@@ -294,7 +299,7 @@ address {
     margin-top: 1rem;
 }
 
-.contact-icons > svg {
+.contact-icons > a > svg {
     width: 48px;
     height: 48px;
 }
@@ -375,7 +380,7 @@ address {
         align-items: center;
     }
 
-    .work-card-icons > svg {
+    .work-card-icons > a > svg {
         width: 22px;
         height: 22px;
     }
@@ -420,7 +425,7 @@ address {
         gap: 16px;
     }
 
-    .contact-icons > svg {
+    .contact-icons > a > svg {
         width: 24px;
         height: 24px;
     }
