@@ -1,19 +1,16 @@
 @font-face {
     font-family: "PT Serif";
     src: url(./assets/fonts/PTSerif-Regular.ttf);
-    font-display: optional;
 }
 
 @font-face {
     font-family: "Playfair Display";
     src: url(./assets/fonts/PlayfairDisplay-Regular.ttf);
-    font-display: optional;
 }
 
 @font-face {
     font-family: "Roboto";
     src: url(./assets/fonts/Roboto-Regular.ttf);
-    font-display: optional;
 }
 
 * {
@@ -78,7 +75,11 @@ header::after {
     width: 340px;
     aspect-ratio: 1;
     flex-shrink: 0;
-    background-image: url("./assets/images/jacob-artmier.jpg");
+    background-image: image-set(
+        url("./assets/images/jacob-artmier-480.jpg") 1x,
+        url("./assets/images/jacob-artmier-960.jpg") 2x,
+        url("./assets/images/jacob-artmier-1440.jpg") 3x
+    );
     background-size: contain;
     background-repeat: no-repeat;
     color: #fff;
@@ -87,7 +88,7 @@ header::after {
     box-shadow: #676463 1px 2px 2px 1px;
 }
 
-.head-img-container > p {
+.head-img-container > h1 {
     align-self: end;
     margin-bottom: 4px;
     font-family: "PT Serif", Arial, Helvetica, sans-serif;
@@ -127,11 +128,14 @@ header::after {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
     padding: 3rem clamp(1rem, 5vw, 5rem);
 }
 
 .work > h2 {
-    font-size: 3.2rem;
+    font-size: clamp(2.25rem, 5vw, 3.2rem);
     align-self: self-start;
     font-family: "Playfair Display", Arial, Helvetica, sans-serif;
     font-weight: 400;
@@ -141,7 +145,8 @@ header::after {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 3vw, 2rem);
-    padding: 1rem;
+    width: 100%;
+    padding: 1rem 0 0;
 }
 
 .card-container > .work-card:nth-child(1) > .work-card-img {
@@ -174,9 +179,11 @@ header::after {
     max-width: 1000px;
     display: flex;
     flex-direction: column;
-    box-shadow: #676463 1px 1px 7px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgb(15 23 42 / 0.12);
     transition:
-        opacity 0.6s ease-out 0s,
         opacity 0.6s ease-out 0s,
         transform 0.2s ease-out;
 }
@@ -215,21 +222,24 @@ header::after {
 }
 
 .work-card > p {
-    padding-bottom: 4rem;
-    color: #919293;
+    align-self: stretch;
+    padding: 0 1.25rem 1.5rem;
+    color: #585858;
     font-size: 1.2rem;
-    align-self: center;
+    line-height: 1.6;
     font-family: "Roboto", Arial, Helvetica, sans-serif;
 }
 
 .work-card-heading {
     display: flex;
-    justify-content: space-evenly;
-    padding: 0.4rem 0.2rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0;
 }
 
 .work-card-heading > h3 {
-    font-size: 1.8rem;
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
     font-weight: 400;
     font-family: "Playfair Display", Arial, Helvetica, sans-serif;
 }
@@ -240,7 +250,7 @@ footer {
     gap: clamp(1rem, 4vw, 3rem);
     align-items: center;
     padding: clamp(2rem, 5vw, 3rem);
-    background-color: #0891B2;
+    background-color: #0F738B;
 }
 
 footer > img {
@@ -248,7 +258,8 @@ footer > img {
     width: min(100%, 500px);
     height: auto;
     justify-self: center;
-    margin: 1rem;
+    margin: 0;
+    border-radius: 12px;
 }
 
 .footer-contacts {
@@ -323,7 +334,7 @@ address {
         margin: 0;
     }
 
-    .head-img-container > p {
+    .head-img-container > h1 {
         position: static;
         white-space: normal;
         font-size: clamp(1.5rem, 4vw, 2.5rem);
@@ -449,7 +460,7 @@ address {
         width: min(80vw, 340px);
     }
 
-    .head-img-container > p {
+    .head-img-container > h1 {
         font-size:clamp(2rem, 6vw, 3.2rem);
     }
 
@@ -485,5 +496,20 @@ address {
 
     .footer-contacts {
         width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-card,
+    .work-card:hover,
+    .work-card.is-hidden,
+    svg,
+    svg:hover {
+        transition: none;
+        transform: none;
+    }
+
+    .work-card.is-hidden {
+        opacity: 1;
     }
 }

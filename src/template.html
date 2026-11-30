@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Homepage</title>
 </head>
@@ -11,7 +11,7 @@
 
     <header>
         <div class="head-img-container">
-            <p>Jacob Artmier</p>
+            <h1>Jacob Artmier</h1>
         </div>
         <div class="head-about">
             <h2>About me</h2>
@@ -164,7 +164,13 @@
                 </svg></a>
             </div>
         </div>
-        <img src="./assets/images/laptop.jpg" alt="image of a laptop on a table" width="5472" height="3648">
+        <img
+            src="./assets/images/laptop-1000.jpg"
+            srcset="./assets/images/laptop-640.jpg 640w, ./assets/images/laptop-1000.jpg 1000w, ./assets/images/laptop-1500.jpg 1500w"
+            sizes="(max-width: 600px) calc(100vw - 4rem), (max-width: 1024px) 45vw, 500px"
+            alt="Laptop on a table"
+            width="1000"
+            height="667">
     </footer>
 
 </body>

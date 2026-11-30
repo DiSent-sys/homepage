@@ -1,4 +1,6 @@
 export default function revealCards() {
+    if  (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const cards = document.querySelectorAll(".work-card");
 
     const observer = new IntersectionObserver((entries) => {
